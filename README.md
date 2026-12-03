@@ -1,7 +1,29 @@
+
+curl -Lo ./kind https://kind.sigs.k8s.io/dl/latest/kind-linux-amd64
+
+
+
+chmod +x ./kind
+
+
+sudo mv ./kind /usr/local/bin/kind
+
+
+
+
+
+
+
+
+
+
 # MovieApp 
 
 MovieApp is an Android application developed using **Kotlin** and **Jetpack Compose** as part of a Mobile Development assignment.
 
+
+
+m
 
 
 FROM python:3.12-slim
