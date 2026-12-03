@@ -1,4 +1,43 @@
 
+services:
+
+  web:
+    build: .
+    ports:
+      - "80:5000"
+    environment:
+      REDIS_HOST: redis
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - mynet
+
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+    ports:
+      - "3306:3306"
+    networks:
+      - mynet
+
+  redis:
+    image: redis:latest
+    ports:
+      - "6379:6379"
+    networks:
+      - mynet
+
+networks:
+  mynet:
+    driver: bridge
+
+
+
+
+
+
 FROM python:3.11
 
 WORKDIR /app
