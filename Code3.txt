@@ -1,3 +1,38 @@
+
+sudo -s
+cd /home/ubuntu/serviceDemo/deploy
+kubectl port-forward svc/web 8081:80
+
+
+sudo -s
+cd /home/ubuntu/serviceDemo/deploy
+
+curl http://localhost:8081/init
+
+curl -i -H "Content-Type: application/json" -X POST -d '{"uid":"1","user":"John Doe"}' http://localhost:8081/users/add
+
+curl -i -H "Content-Type: application/json" -X POST -d '{"uid":"2","user":"BOB"}' http://localhost:8081/users/add
+
+curl http://localhost:8081/users/1
+
+curl http://localhost:8081/users/2
+
+kubectl get pods
+
+kubectl get svc
+
+kubectl get all
+
+kubectl get nodes -o wide
+
+kubectl logs web1 --tail=50
+
+kubectl logs mysql --tail=50
+
+
+
+
+
 curl -i -H "Content-Type: application/json" -X POST -d '{"uid":"1","user":"John Doe"}' http://localhost:8081/users/add
 
 
