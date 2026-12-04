@@ -1,3 +1,7 @@
+kubectl get deployment mydeploy -o jsonpath='{.spec.template.spec.containers[*].name}'
+
+
+
 docker pull public.ecr.aws/nginx/nginx:latest
 
 
