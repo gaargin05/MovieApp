@@ -1,3 +1,7 @@
+kubectl create deployment mydeploy --image=nginx --port=80 --dry-run=client -o yaml > deploy.yaml
+
+
+
 kind create cluster
 alias k=kubectl
 k get no
