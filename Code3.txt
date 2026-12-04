@@ -1,0 +1,41 @@
+kind create cluster
+alias k=kubectl
+k get no
+k get all
+k create deploy mydeploy --image=nginx --port=80
+k get all
+k scale deploy mydeploy --replicas=20
+k get all
+k get pods
+k describe pod <pod-name>
+k set image deploy mydeploy nginx=nginx:1.8.1
+k get all
+k get pods
+k describe pod <pod-name>
+k set image deploy mydeploy nginx=nginx:1.9.1
+k get all
+k get pods
+k describe pod <pod-name>
+k rollout undo deploy mydeploy
+k get all
+k get pods
+k describe pod <pod-name>
+k rollout history deploy mydeploy
+k run nginx --image=nginx --port=80 --dry-run=client -o yaml > pod.yaml
+vi pod.yaml
+k create deploy mydeploy --image=nginx --port=80 --dry-run=client -o yaml > deploy.yaml
+vi deploy.yaml
+k apply -f deploy.yaml
+k get all
+vi deploy.yaml
+k apply -f deploy.yaml
+k get all
+k get po -n kube-system -o wide
+k get ds -n kube-system
+vi ds.yaml
+k apply -f ds.yaml
+k get po
+k delete deploy mydeploy
+k get po
+k get po -o wide
+history
