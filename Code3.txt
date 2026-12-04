@@ -1,3 +1,152 @@
+pipeline {
+    agent any
+
+    environment {
+        IMAGE_NAME = "flask-cicd:latest"
+        CLUSTER_NAME = "jenkins-cluster"
+        KUBECONFIG = "/var/lib/jenkins/.kube/config"
+    }
+
+    stages {
+
+        stage('Create Flask Application') {
+            steps {
+                sh '''
+                    cat > app.py <<'EOF'
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return "Hello! Jenkins CI/CD Pipeline Successful!"
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=5000)
+EOF
+
+                    echo "Flask application created"
+                '''
+            }
+        }
+
+        stage('Create Dockerfile') {
+            steps {
+                sh '''
+                    echo "flask" > requirements.txt
+
+                    cat > Dockerfile <<'EOF'
+FROM python:3.11-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY app.py .
+EXPOSE 5000
+CMD ["python", "app.py"]
+EOF
+                '''
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                sh 'docker build -t flask-cicd:latest .'
+            }
+        }
+
+        stage('Load Image into Kind') {
+            steps {
+                sh 'kind load docker-image flask-cicd:latest --name jenkins-cluster'
+            }
+        }
+
+        stage('Deploy to Kubernetes') {
+            steps {
+                sh '''
+                    cat > deployment.yaml <<'EOF'
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flask-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: flask-app
+  template:
+    metadata:
+      labels:
+        app: flask-app
+    spec:
+      containers:
+      - name: flask-container
+        image: flask-cicd:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 5000
+EOF
+
+                    cat > service.yaml <<'EOF'
+apiVersion: v1
+kind: Service
+metadata:
+  name: flask-service
+spec:
+  type: NodePort
+  selector:
+    app: flask-app
+  ports:
+  - port: 5000
+    targetPort: 5000
+    nodePort: 30007
+EOF
+
+                    kubectl apply -f deployment.yaml
+                    kubectl apply -f service.yaml
+                '''
+            }
+        }
+
+        stage('Verify Deployment') {
+            steps {
+                sh '''
+                    kubectl rollout status deployment/flask-deployment --timeout=120s
+                    kubectl get deployments
+                    kubectl get pods
+                    kubectl get services
+                '''
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Docker Build and Kubernetes Deployment Successful!'
+        }
+        failure {
+            echo 'Pipeline Failed. Check Console Output.'
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 mkdir -p /var/lib/jenkins/.kube
 
 cp /root/.kube/config /var/lib/jenkins/.kube/config
