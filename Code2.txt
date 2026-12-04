@@ -1,3 +1,27 @@
+kubectl scale deployment mydeploy --replicas=1
+
+
+kubectl set image deployment/mydeploy nginx=public.ecr.aws/nginx/nginx:latest
+
+
+
+kubectl rollout status deployment/mydeploy
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 kubectl get deployment mydeploy -o yaml | grep -A5 containers:
 
 
