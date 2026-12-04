@@ -1,3 +1,26 @@
+kubectl patch deployment mydeploy --type='json' -p='[{"op":"replace","path":"/spec/template/spec/containers/0/image","value":"public.ecr.aws/nginx/nginx:latest"}]'
+
+
+
+
+kubectl patch deployment mydeploy -p '{"spec":{"template":{"spec":{"containers":[{"name":"nginx","imagePullPolicy":"Always"}]}}}}'
+
+
+kubectl rollout status deployment/mydeploy
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 kubectl scale deployment mydeploy --replicas=1
 
 
