@@ -1,3 +1,27 @@
+mkdir -p /var/lib/jenkins/.kube
+
+cp /root/.kube/config /var/lib/jenkins/.kube/config
+
+chown -R jenkins:jenkins /var/lib/jenkins/.kube
+
+chmod 600 /var/lib/jenkins/.kube/config
+
+usermod -aG docker jenkins
+
+systemctl restart jenkins
+
+
+
+
+
+
+
+
+
+
+
+
+
 curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
 
 install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
