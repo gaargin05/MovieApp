@@ -1,3 +1,23 @@
+docker pull public.ecr.aws/nginx/nginx:latest
+
+
+kind load docker-image public.ecr.aws/nginx/nginx:latest
+
+
+kubectl set image deployment/mydeploy nginx=public.ecr.aws/nginx/nginx:latest
+
+
+kubectl patch deployment mydeploy -p '{"spec":{"template":{"spec":{"containers":[{"name":"nginx","imagePullPolicy":"IfNotPresent"}]}}}}'
+
+
+
+
+
+
+
+
+
+
 curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64
 
 
