@@ -1,4 +1,72 @@
+Good morning everyone.
+
+Today, I’m going to talk about Oracle Database Architecture.
+
+Oracle Database Architecture basically explains how a database works internally, how it manages memory, how different processes communicate and how data is stored.
+
+To understand Oracle architecture, we need to understand three important components: Database Instance, Memory Structures and Processes, and the Database itself.
+
+First, let’s understand what a Database Instance is.
+
+A database instance consists of two major components: memory structures and background processes.
+
+Coming to memory structures, Oracle mainly uses two types of memory areas: SGA and PGA.
+
+SGA stands for System Global Area. It is a shared memory area that can be accessed by multiple processes. It stores information required for database operations and helps improve performance.
+
+PGA stands for Program Global Area. Unlike SGA, PGA is a private memory area allocated to individual server processes. It stores information required for processing SQL statements.
+
+So, the main difference is that SGA is shared memory, whereas PGA is private memory.
+
+Next, we have processes. In Oracle, there are two important types of processes: Server Processes and Background Processes.
+
+Server processes handle requests received from client applications. They process SQL statements and return the results to the user.
+
+Background processes work internally to manage and maintain the database.
+
+Some important background processes are:
+
+First, PMON, which stands for Process Monitor. It monitors processes and cleans up resources when a user process fails.
+
+Second, SMON, which stands for System Monitor. It performs instance recovery whenever required.
+
+Third, DBWn, which stands for Database Writer. It writes modified data blocks from memory into datafiles.
+
+Fourth, LGWR, which stands for Log Writer. It writes redo log information from memory to redo log files.
+
+Finally, CKPT, which stands for Checkpoint Process. It updates control files and datafile headers during checkpoints.
+
+Now, coming to the Database.
+
+The database is the collection of physical files stored on disk. These files mainly include datafiles, control files and redo log files.
+
+Datafiles store the actual database information.
+
+Control files maintain important information about the database structure.
+
+Redo log files record changes made to the database and help in recovery.
+
+So, the database instance manages and interacts with these physical files.
+
+To conclude, Oracle Database Architecture is a combination of memory structures, processes and physical storage.
+
+The instance manages memory and processes, server processes handle user requests, background processes maintain database operations, and physical files store the actual data.
+
+Understanding these components helps us understand how Oracle manages and operates a database internally.
+
+Thank you.
+
+
+
+
+
+
 pipeline {
+
+
+
+
+
     agent any
 
     environment {
