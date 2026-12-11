@@ -1,3 +1,19 @@
+sqlplus pdb9u/Oracle123@localhost:1521/pdb9
+
+
+CREATE TABLE employees
+(
+empno NUMBER(4) PRIMARY KEY,
+ename VARCHAR2(12),
+hiredate DATE,
+deptno NUMBER(2)
+);
+
+
+
+
+
+
 CREATE USER pdb9u
 IDENTIFIED BY Oracle123
 DEFAULT TABLESPACE SALES_TS
