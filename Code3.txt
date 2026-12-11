@@ -1,3 +1,25 @@
+-- QUESTION 5: INSERT TWO EMPLOYEE RECORDS
+
+INSERT INTO employees
+VALUES (1001, 'RAJ', TO_DATE('01-NOV-2025','DD-MON-YYYY'), 10);
+
+INSERT INTO employees
+VALUES (1002, 'RANJIT', TO_DATE('01-JAN-2026','DD-MON-YYYY'), 20);
+
+COMMIT;
+
+-- VERIFY INSERTED RECORDS
+
+SELECT * FROM employees;
+
+
+
+
+
+
+
+
+
 sqlplus pdb9u/Oracle123@localhost:1521/pdb9
 
 
