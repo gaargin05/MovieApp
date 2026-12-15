@@ -1,3 +1,15 @@
+<role rolename="manager-gui"/>
+<role rolename="admin-gui"/>
+
+<user username="tomcatadmin"
+      password="Tomcat@12345"
+      roles="manager-gui,admin-gui"/>
+
+
+
+
+
+
 EXPLAIN PLAN FOR
 SELECT *
 FROM employees
