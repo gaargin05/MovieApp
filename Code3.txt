@@ -1,3 +1,56 @@
+select * from salesdb.dbo.customers;
+
+BACKUP DATABASE SalesDB
+TO DISK='C:\Backups\SalesDB_Full.bak'
+WITH COMPRESSION;
+
+
+insert into salesdb.dbo.customers values
+(104,'smith','smith@gmail.com','37474646','Mumbai',302834),
+(105,'Aravind','aravind@gmail.com','474587476','Delhi',103047);
+
+BACKUP DATABASE SalesDB
+TO DISK='C:\Backups\SalesDB_Diff.bak'
+WITH DIFFERENTIAL;
+
+SELECT name,recovery_model_desc
+FROM sys.databases;
+
+BACKUP LOG SalesDB
+TO DISK='C:\Backups\SalesDB_Log.trn';
+
+drop table salesdb.dbo.customers;
+
+DROP database salesdb;
+
+RESTORE DATABASE SalesDB
+FROM DISK='C:\Backups\SalesDB_Full.bak'
+WITH REPLACE;
+
+use salesdb;
+
+select * from customers;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <role rolename="manager-gui"/>
 <role rolename="admin-gui"/>
 
