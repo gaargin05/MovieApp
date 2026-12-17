@@ -8,6 +8,9 @@ wait_type
 FROM sys.dm_exec_requests
 WHERE blocking_session_id <> 0;
 
+begin transaction
+
+update dbo.customers set city='Kolkatta' where cust_id=102;
 
 
 
