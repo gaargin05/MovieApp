@@ -1,3 +1,32 @@
+
+# 1. Check PostgreSQL version
+cat /pgdata/pg16_lab/PG_VERSION
+
+# 2. Start PostgreSQL server
+sudo -iu postgres /usr/pgsql-16/bin/pg_ctl -D /pgdata/pg16_lab -l /pgdata/pg16_lab/server.log start
+
+# 3. Check server status
+sudo -iu postgres /usr/pgsql-16/bin/pg_ctl -D /pgdata/pg16_lab status
+
+# 4. Connect to PostgreSQL
+sudo -iu postgres /usr/pgsql-16/bin/psql
+
+# 5. Check current user and database
+SELECT current_user, current_database();
+
+# 6. List databases
+\l
+
+# 7. Exit PostgreSQL
+\q
+
+
+
+
+
+
+
+
 cat /pgdata/pg16_lab/PG_VERSION
 
 
