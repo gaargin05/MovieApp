@@ -1,3 +1,9 @@
+sudo -iu postgres /usr/pgsql-16/bin/psql -p 5432 -d postgres -c "\l"
+
+sudo -iu postgres /usr/pgsql-16/bin/psql -p 5433 -d postgres -c "\l"
+
+
+
 
 # STEP 4: Create log directory
 mkdir -p /pgdata/pg16_lab/log
