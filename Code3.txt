@@ -1,3 +1,26 @@
+
+Hi Reena,
+
+I received the email regarding the Primary Skill and Specialization Alignment survey and would like to seek some clarification before submitting it.
+
+I joined Deloitte on 2 November 2026 as a campus hire for the role of L25 – Cloud Integrated Infrastructure Engineer I and am currently part of the Launchpad program, undergoing training sessions and assessments. I have not yet been allocated to any project or assigned a Project Leader/Manager.
+
+As I am currently undergoing training and assessments, I would like to understand the basis on which I should select my primary skill and specialization, particularly as the survey asks about skills actively worked with over the last 12 months.
+
+As a fresher, should I choose a skill based on the training I am currently undergoing through the Launchpad program or my technical knowledge from college?
+
+Could you please guide me on how I should complete the survey in my current situation? Also, since I haven’t been assigned to a project, I don’t have Project Leader details to provide.
+
+Thank you for your guidance.
+
+Regards,
+Gaargi
+
+
+
+
+
+
 update dbo.customers set city='Mumbai'
 where cust_id=102;
 
