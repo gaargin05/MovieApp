@@ -1,3 +1,10 @@
+cat /pgdata/pg16_lab/PG_VERSION
+
+
+sudo -iu postgres /usr/pgsql-16/bin/pg_ctl -D /pgdata/pg16_lab status
+
+
+
 Clarification Regarding Primary Skill Alignment Survey - Hybrid Cloud Infrastructure 
 
 
