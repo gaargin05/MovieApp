@@ -1,4 +1,22 @@
 
+# STEP 4: Create log directory
+mkdir -p /pgdata/pg16_lab/log
+chown postgres:postgres /pgdata/pg16_lab/log
+
+# STEP 5: Start PostgreSQL server
+sudo -iu postgres /usr/pgsql-16/bin/pg_ctl -D /pgdata/pg16_lab -l /pgdata/pg16_lab/server.log start
+
+# STEP 6: Check server status
+sudo -iu postgres /usr/pgsql-16/bin/pg_ctl -D /pgdata/pg16_lab status
+
+# STEP 7: Connect to PostgreSQL on port 5433
+sudo -iu postgres /usr/pgsql-16/bin/psql -p 5433 -d postgres
+
+
+
+
+
+
 # 1. Check PostgreSQL version
 cat /pgdata/pg16_lab/PG_VERSION
 
