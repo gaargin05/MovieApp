@@ -1,3 +1,20 @@
+/usr/pgsql-16/bin/pg_dump -p 5432 -d salesdb -f /backup/postgres/salesdb.sql
+
+
+ls -lh /backup/postgres/
+
+
+
+
+
+
+
+
+
+
+
+
+
 sudo -iu postgres /usr/pgsql-16/bin/psql -p 5432 -d postgres -c "\l"
 
 sudo -iu postgres /usr/pgsql-16/bin/psql -p 5433 -d postgres -c "\l"
