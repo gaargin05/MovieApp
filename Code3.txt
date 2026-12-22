@@ -1,3 +1,57 @@
+BACKUP DATABASE InventoryDB
+TO DISK = 'C:\Backup\InventoryDB_Full.bak'
+WITH INIT;
+
+INSERT INTO Products (ProductName, Quantity, Price)
+VALUES ('Tablet', 10, 25000);
+
+UPDATE Products
+SET Quantity = 50
+WHERE ProductName = 'Laptop';
+
+BACKUP DATABASE InventoryDB
+TO DISK = 'C:\Backup\InventoryDB_Diff.bak'
+WITH DIFFERENTIAL, INIT;
+
+INSERT INTO Products (ProductName, Quantity, Price)
+VALUES ('Headphones', 15, 2000);
+
+UPDATE Products
+SET Quantity = 40
+WHERE ProductName = 'Mouse';
+
+BACKUP LOG InventoryDB
+TO DISK = 'C:\Backup\InventoryDB_Log.trn'
+WITH INIT;
+
+INSERT INTO Products (ProductName, Quantity, Price)
+VALUES ('Smartwatch', 20, 5000);
+
+USE master;
+
+ALTER DATABASE InventoryDB SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+
+DROP DATABASE InventoryDB;
+
+RESTORE DATABASE InventoryDB
+FROM DISK = 'C:\Backup\InventoryDB_Full.bak'
+WITH NORECOVERY;
+
+RESTORE DATABASE InventoryDB
+FROM DISK = 'C:\Backup\InventoryDB_Diff.bak'
+WITH NORECOVERY;
+
+RESTORE LOG InventoryDB
+FROM DISK = 'C:\Backup\InventoryDB_Log.trn'
+WITH RECOVERY;
+
+USE InventoryDB;
+
+SELECT * FROM Products;
+SELECT * FROM Suppliers;
+
+
+
 -- 1. Create Database
 CREATE DATABASE InventoryDB;
 GO
