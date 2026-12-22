@@ -1,3 +1,15 @@
+CREATE TABLE Products (
+    ProductID SERIAL PRIMARY KEY,
+    ProductName VARCHAR(100) NOT NULL,
+    Quantity INTEGER DEFAULT 0,
+    Price NUMERIC(10,2)
+);
+
+
+
+
+
+
 On primary, configure and restart the test cluster:
 ALTER SYSTEM SET wal_level = 'replica';
 ALTER SYSTEM SET max_wal_senders = 10;
