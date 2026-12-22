@@ -1,3 +1,20 @@
+Hi,
+I’m reaching out as you’ve been assigned as my Deployment Professional.
+I received an email regarding the Primary Skill and Specialization Alignment survey for the HCI offering.
+
+Since I’m a campus hire currently undergoing Launchpad training, I wanted to clarify two things:
+
+1. The survey asks us to select a skill we have actively worked with for at least 12 months. Since I joined on 2 November 2026, should I choose based on my Launchpad training or my technical knowledge from college?
+2. The survey also asks for a Project Leader’s name and email ID for validation. Since I haven’t been allocated to a project or assigned a Project Leader, what should I provide?
+
+Could you please guide me?
+
+Thank you!
+
+
+
+
+
 /usr/pgsql-16/bin/pg_dump -p 5432 -d salesdb -f /backup/postgres/salesdb.sql
 
 
