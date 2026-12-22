@@ -1,3 +1,24 @@
+
+# Step 1: Backup InventoryDB
+sudo -u postgres pg_dump -d inventorydb -F c -f /tmp/InventoryDB.backup
+
+# Step 2: Create backup database
+sudo -u postgres createdb inventorydb_backup
+
+# Step 3: Restore backup into new database
+sudo -u postgres pg_restore -d inventorydb_backup /tmp/InventoryDB.backup
+
+# Step 4: Verify restored database and records
+sudo -u postgres psql -d inventorydb_backup -c "\dt"
+
+sudo -u postgres psql -d inventorydb_backup -c "SELECT * FROM products;"
+
+# Step 5: Verify backup file
+ls -lh /tmp/InventoryDB.backup
+
+
+
+
 INSERT INTO Products (ProductName, Quantity, Price)
 VALUES
 ('Laptop', 15, 55000.00),
