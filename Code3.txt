@@ -1,3 +1,91 @@
+On primary, configure and restart the test cluster:
+ALTER SYSTEM SET wal_level = 'replica';
+ALTER SYSTEM SET max_wal_senders = 10;
+ALTER SYSTEM SET max_replication_slots = 10;
+ 
+CREATE ROLE replicator WITH LOGIN REPLICATION PASSWORD 'Repl@123';
+ 
+-- Add to primary pg_hba.conf:
+host replication replicator 127.0.0.1/32 scram-sha-256
+ 
+SELECT pg_reload_conf();
+On the standby host or instance, prepare an empty target data directory and take a base backup:
+sudo mkdir -p /pgdata/pg16_standby
+sudo chown postgres:postgres /pgdata/pg16_standby
+sudo chmod 700 /pgdata/pg16_standby
+ 
+sudo -iu postgres /usr/pgsql-16/bin/pg_basebackup \
+  -h 127.0.0.1 -p 5432 -U replicator \
+  -D /pgdata/pg16_standby -F plain -X stream -P -R
+Set standby `port = 5434` and `listen_addresses = 'localhost'` in the standby postgresql.conf, then start it:
+sudo -iu postgres /usr/pgsql-16/bin/pg_ctl \
+  -D /pgdata/pg16_standby \
+  -l /pgdata/pg16_standby/server.log start
+Validate on primary and standby:
+
+VTLingeswaraRao 11:47 AM
+-- Primary
+SELECT application_name, client_addr, state, sync_state
+FROM pg_stat_replication;
+ 
+-- Standby
+SELECT pg_is_in_recovery(); -- expected true on a standby
+Create a test database and table on primary, insert a row and confirm it appears on standby. Connect to the already-replicated database on standby; do not attempt writes there.
+Logical replication exercise – use two databases/instances. On publisher:
+CREATE DATABASE publisher_db;
+\c publisher_db
+CREATE TABLE employee_data (
+  emp_id integer PRIMARY KEY,
+  emp_name varchar(100),
+  salary numeric(10,2)
+);
+INSERT INTO employee_data VALUES
+(1,'Ravi',50000),(2,'Kiran',60000);
+ 
+ALTER SYSTEM SET wal_level = 'logical';
+-- Restart publisher if wal_level was changed.
+CREATE PUBLICATION employee_pub FOR TABLE employee_data;
+
+CREATE DATABASE subscriber_db;
+\c subscriber_db
+CREATE TABLE employee_data (
+  emp_id integer PRIMARY KEY,
+  emp_name varchar(100),
+  salary numeric(10,2)
+);
+ 
+CREATE SUBSCRIPTION employee_sub
+CONNECTION 'host=127.0.0.1 port=5432 dbname=publisher_db user=replicator password=REPLACE_WITH_SECRET'
+PUBLICATION employee_pub;
+ 
+SELECT * FROM employee_data;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 Hi,
 I’m reaching out as you’ve been assigned as my Deployment Professional.
 I received an email regarding the Primary Skill and Specialization Alignment survey for the HCI offering.
