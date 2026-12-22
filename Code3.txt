@@ -1,3 +1,53 @@
+-- 1. Create Database
+CREATE DATABASE InventoryDB;
+GO
+
+-- 2. Use Database
+USE InventoryDB;
+GO
+
+-- 3. Create Products Table
+CREATE TABLE Products (
+    ProductID INT PRIMARY KEY IDENTITY(1,1),
+    ProductName VARCHAR(100),
+    Quantity INT,
+    Price DECIMAL(10,2)
+);
+GO
+
+-- 4. Create Suppliers Table
+CREATE TABLE Suppliers (
+    SupplierID INT PRIMARY KEY IDENTITY(1,1),
+    SupplierName VARCHAR(100),
+    City VARCHAR(50)
+);
+GO
+
+-- 5. Insert Products
+INSERT INTO Products (ProductName, Quantity, Price)
+VALUES
+('Laptop', 20, 55000),
+('Mouse', 30, 500),
+('Keyboard', 15, 1200);
+
+-- 6. Insert Suppliers
+INSERT INTO Suppliers (SupplierName, City)
+VALUES
+('ABC Traders', 'Bangalore'),
+('XYZ Suppliers', 'Mumbai'),
+('Tech Solutions', 'Delhi');
+GO
+
+-- 7. Display Products
+SELECT * FROM Products;
+
+-- 8. Display Suppliers
+SELECT * FROM Suppliers;
+GO
+
+
+
+
 
 # Step 1: Backup InventoryDB
 sudo -u postgres pg_dump -d inventorydb -F c -f /tmp/InventoryDB.backup
