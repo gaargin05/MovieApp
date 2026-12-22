@@ -1,3 +1,7 @@
+EXEC sp_MSforeachtable
+'ALTER INDEX ALL ON ? REBUILD';
+
+
 BACKUP DATABASE InventoryDB
 TO DISK = 'C:\Backup\InventoryDB_Full.bak'
 WITH INIT;
