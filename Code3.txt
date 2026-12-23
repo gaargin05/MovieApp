@@ -1,3 +1,15 @@
+interface gigabitEthernet 0/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+
+exit
+interface gigabitEthernet 0/1
+ip address 192.168.2.1 255.255.255.0
+no shutdown
+
+
+
+
 EXEC sp_MSforeachtable
 'ALTER INDEX ALL ON ? REBUILD';
 
