@@ -1,6 +1,56 @@
 enable
 configure terminal
 no router rip
+no router ospf 10
+router eigrp 10
+no auto-summary
+network 192.168.1.0 0.0.0.255
+network 10.0.0.0 0.0.0.3
+end
+
+
+
+enable
+configure terminal
+no router rip
+no router ospf 10
+router eigrp 10
+no auto-summary
+network 192.168.2.0 0.0.0.255
+network 10.0.0.0 0.0.0.3
+network 10.0.0.4 0.0.0.3
+end
+
+
+enable
+configure terminal
+no router rip
+no router ospf 10
+router eigrp 10
+no auto-summary
+network 192.168.3.0 0.0.0.255
+network 10.0.0.4 0.0.0.3
+network 10.0.0.8 0.0.0.3
+end
+
+
+enable
+configure terminal
+no router rip
+no router ospf 10
+router eigrp 10
+no auto-summary
+network 192.168.4.0 0.0.0.255
+network 10.0.0.8 0.0.0.3
+end
+
+
+
+
+
+enable
+configure terminal
+no router rip
 router ospf 10
 network 192.168.1.0 0.0.0.255 area 0
 network 10.0.0.0 0.0.0.3 area 0
