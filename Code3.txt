@@ -1,5 +1,50 @@
 enable
 configure terminal
+no router rip
+router ospf 10
+network 192.168.1.0 0.0.0.255 area 0
+network 10.0.0.0 0.0.0.3 area 0
+end
+
+
+enable
+configure terminal
+no router rip
+router ospf 10
+network 192.168.2.0 0.0.0.255 area 0
+network 10.0.0.0 0.0.0.3 area 0
+network 10.0.0.4 0.0.0.3 area 0
+end
+
+
+enable
+configure terminal
+no router rip
+router ospf 10
+network 192.168.3.0 0.0.0.255 area 0
+network 10.0.0.4 0.0.0.3 area 0
+network 10.0.0.8 0.0.0.3 area 0
+end
+
+
+enable
+configure terminal
+no router rip
+router ospf 10
+network 192.168.4.0 0.0.0.255 area 0
+network 10.0.0.8 0.0.0.3 area 0
+end
+
+
+
+
+
+
+
+enable
+
+
+configure terminal
 router rip
 version 2
 no auto-summary
